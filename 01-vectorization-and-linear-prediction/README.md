@@ -1,9 +1,17 @@
 # 01 - Vectorization & Linear Prediction
 
-## Bu Matematik ML'de Ne İşe Yarar?
-Makine öğrenmesi modelleri veri tablolarını satır satır döngülerle değil, sayısal matrisler ve vektörler olarak işler. Doğrusal regresyonda tüm veri seti için tahmin üretmek $\hat{\mathbf{y}} = \mathbf{X}\mathbf{w} + b$ matris çarpımına dayanır.
+Lineer cebir çalışırken matris çarpımının kod tarafında ne kadar fark yarattığını görmek için yazdığım ilk deneme. Doğrusal regresyondaki $\hat{y} = Xw + b$ hesabını önce klasik Python `for` döngüsüyle, sonra NumPy (`@`) ile yazıp karşılaştırdım.
 
-## Bu Modülde Neler Uygulandı?
-- **Boyut (Shape) Kontrolü:** `(m, n)` boyutundaki özellik matrisi ile `(n,)` boyutundaki ağırlık vektörünün `@` operatörüyle çarpımı.
-- **Broadcasting:** Skaler sabit terimin ($b$) sonuç vektörünün tüm elemanlarına döngüsüz eklenmesi.
-- **Hız Benchmark'ı:** 1.000.000 satırlık veri setinde saf Python `for` döngüsü ile NumPy vektörleştirmesinin süre karşılaştırması.
+## Ne yaptım?
+- Küçük bir 3 evlik veri setinde `(3, 2) @ (2,)` boyut kontrolünü ve `b` sabitinin broadcasting ile eklenmesini doğruladım.
+- Hata hesabını (MSE) döngü kurmadan doğrudan iç çarpım (`diff @ diff`) ile hesapladım.
+- 1 milyon satır ve 10 özellikli rastgele bir matriste hız testi çalıştırdım.
+
+## Kendi bilgisayarımdaki test sonucu
+- Saf Python döngüsü: `0.4077 sn`
+- NumPy (`@`): `0.0088 sn`
+- Yaklaşık **46.1x** hız farkı çıktı.
+
+## Çalıştırmak için
+```bash
+python linear_prediction.py

@@ -39,9 +39,8 @@ def run_house_price_example() -> None:
     print(f"Tahminler : {y_pred}")
     print(f"Gerçekler : {y_true}")
 
-    # TODO (Senin Görevin): Döngü kullanmadan sadece NumPy ile Ortalama Kare Hatayı (MSE) hesapla.
-    # İpucu: Hata vektörü diff = y_true - y_pred ise, kareler toplamı (diff @ diff) olur.
-    mse = None  # <-- Burayı doldur
+    diff = y_pred - y_true
+    mse =  (diff @ diff) / len(y_true) 
     print(f"MSE Hatası: {mse}\n")
 
 

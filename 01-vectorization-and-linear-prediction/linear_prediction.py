@@ -51,7 +51,6 @@ def run_benchmark(num_samples: int = 1_000_000, num_features: int = 10) -> None:
     w_np = rng.normal(size=(num_features,))
     b = 5.0
 
-    # Saf Python testi için listeye çevir
     X_list = X_np.tolist()
     w_list = w_np.tolist()
 
@@ -63,7 +62,7 @@ def run_benchmark(num_samples: int = 1_000_000, num_features: int = 10) -> None:
     pred_np = predict_vectorized(X_np, w_np, b)
     vec_duration = time.perf_counter() - start_vec
 
-    # İki yöntemin aynı sonucu ürettiğini doğrula
+    # İki yöntemin aynı sonucu ürettiğini doğruladik
     assert np.allclose(pred_list, pred_np), "Sonuçlar eşleşmiyor!"
 
     speedup = loop_duration / vec_duration

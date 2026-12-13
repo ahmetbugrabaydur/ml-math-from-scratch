@@ -1,6 +1,6 @@
 # ML Math From Scratch
 
-Makine öğrenmesi algoritmalarının arkasındaki lineer cebir, optimizasyon ve olasılık temellerini saf NumPy ile sıfırdan uyguladığım çalışma deposu.
+Makine öğrenmesi için lineer cebir, optimizasyon ve olasılık temellerini NumPy ile sıfırdan uyguladığım çalışma repom.
 
 ## Modüller
 - [x] `01-vectorization-and-linear-prediction`: Matris çarpımı, broadcasting ve döngü vs. NumPy hız testi
